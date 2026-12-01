@@ -2,18 +2,42 @@
 
 A frontend-only website built with React, TypeScript, Vite, and plain CSS.
 
+## Tech stack
+
+- **React**: reusable components so teammates can work on different sections.
+- **TypeScript**: checks types and catches mistakes during development.
+- **Vite**: runs the local development server and builds the static website.
+- **Plain CSS**: controls the layout, colors, typography, and responsive styling.
+
+The project currently shows the Vite starter page. Start by replacing it in
+`src/App.tsx` and updating `src/App.css`. Live website hosting has not been
+configured yet.
+
 ## Start locally
 
-Install Node.js 22.23.5 (or use `nvm install` followed by `nvm use`), then run:
+1. Ask an organization owner or repository admin for access to this private
+   repository and accept the GitHub invitation.
+2. Install Git and Node.js 22.23.5, which includes npm.
+3. Clone the repository and enter the project folder:
 
 ```sh
 git clone https://github.com/NUS-Project-SaBai/public-website-med.git
 cd public-website-med
+```
+
+If you use nvm, run `nvm install` followed by `nvm use` inside the project folder
+to select the Node.js version in `.nvmrc`.
+
+Install dependencies and start the development server:
+
+```sh
 npm ci
 npm run dev
 ```
 
 Open the local URL printed in the terminal. Saving a source file updates the preview.
+Keep the terminal running while you work; press `Ctrl+C` to stop the server.
+For later sessions, open a terminal in the project folder and run `npm run dev`.
 
 ## Where to work
 
@@ -48,9 +72,17 @@ git commit -m "Add your feature"
 git push -u origin HEAD
 ```
 
-Stage any other files you intentionally changed too. Open a pull request on
-GitHub and have a teammate review it before merging. Use a separate branch for
-each task and coordinate before editing shared styles or `src/App.tsx`.
+Stage any other files you intentionally changed too. On GitHub:
+
+1. Open the repository and choose **Compare & pull request** for your pushed branch.
+2. Set `main` as the base branch and briefly describe your changes. Include
+   screenshots for visual changes when useful.
+3. Ask a teammate to review the changes and merge the pull request after review.
+
+Use a separate branch for each task and share changes through pull requests.
+Coordinate before editing shared styles or `src/App.tsx` to reduce merge conflicts.
+After your pull request is merged, switch back to `main` and pull the latest
+changes before creating your next branch.
 
 Commit `package-lock.json` whenever dependencies change. Teammates should use
 `npm ci` after pulling dependency updates.
