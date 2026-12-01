@@ -2,6 +2,11 @@
 
 A frontend-only website built with React, TypeScript, Vite, and plain CSS.
 
+Content and visual direction come from the two supplied Project Sa’Bai PDFs.
+See [the design and content handover](docs/DESIGN.md) for every design decision,
+the exact files to edit, source notes, and assets still needed (including the
+donation QR, videos, and original brand artwork).
+
 ## Tech stack
 
 - **React**: reusable components so teammates can work on different sections.
@@ -9,9 +14,9 @@ A frontend-only website built with React, TypeScript, Vite, and plain CSS.
 - **Vite**: runs the local development server and builds the static website.
 - **Plain CSS**: controls the layout, colors, typography, and responsive styling.
 
-The project currently shows the Vite starter page. Start by replacing it in
-`src/App.tsx` and updating `src/App.css`. Live website hosting has not been
-configured yet.
+The website includes the project story, programmes, communities, sustainability
+plan, initiatives, team, sponsorships, contacts, and executive summary link.
+Live website hosting has not been configured yet.
 
 ## Start locally
 
@@ -41,16 +46,21 @@ For later sessions, open a terminal in the project folder and run `npm run dev`.
 
 ## Where to work
 
-- `src/App.tsx`: the starting page; replace the Vite demo with the website.
-- `src/App.css`: page styling.
+- `src/App.tsx`: assembles the page sections in order.
+- `src/components/`: one component per main section, plus shared artwork.
+- `src/content/site.ts`: editable copy, statistics, links, contacts, and media settings.
+- `src/content/donation.ts`: QR validity and expiry checks.
+- `src/App.css`: section styling and responsive layouts, with labelled sections.
 - `src/index.css`: shared styles, fonts, and colors.
-- `src/assets/`: images imported by components.
+- `public/images/`: supplied project photos and the sponsor logo strip.
 - `public/`: static files served directly, such as the favicon.
 - `index.html`: the browser title and page metadata.
+- `docs/DESIGN.md`: design decisions, editing guide, and content questions to resolve.
+- `tests/donation.test.ts`: checks for donation QR expiry and incomplete details.
 
-As the site grows, put reusable pieces in `src/components/` and page sections in
-`src/sections/`. Agree on shared fonts, colors, and spacing before splitting up
-the sections between teammates.
+Divide work by component in `src/components/`. Shared fonts, colors, and spacing
+are defined in `src/index.css` and `src/App.css`; coordinate changes to those
+files and the shared copy file with your teammates.
 
 ## Team workflow
 
@@ -65,6 +75,7 @@ git switch -c feat/your-feature
 Make changes, run the checks below, commit, and push your branch:
 
 ```sh
+npm test
 npm run lint
 npm run build
 git add src
