@@ -17,11 +17,13 @@ export default function About() {
             />
             <figcaption>Connection comes before everything else. ♡</figcaption>
           </figure>
-          <p className="story-year">
-            It started with <strong>one small step.</strong>
-            <span>2006 — today</span>
-          </p>
-          <Sun className="story-sun" />
+          <div className="story-photo-footer">
+            <p className="story-year">
+              It started with <strong>one small step.</strong>
+              <span>2006 — today</span>
+            </p>
+            <Sun className="story-sun" />
+          </div>
         </div>
         <div>
           <SectionHeading label="01 / THE SA’BAI STORY">

@@ -14,6 +14,21 @@ donation QR, videos, and original brand artwork).
 - **Vite**: runs the local development server and builds the static website.
 - **Plain CSS**: controls the layout, colors, typography, and responsive styling.
 
+### Fonts
+
+Headings and the wordmark use **DM Serif Display**, the free alternative selected
+for the supplied Briston reference, with Georgia and Times New Roman as fallbacks.
+The top bar, including its tagline and navigation, also uses DM Serif Display.
+Body copy, photo captions, and badge labels use Helvetica with Helvetica Neue
+and Arial as system fallbacks.
+Regular and italic font files are hosted with the site;
+no Google Fonts requests or API keys are needed.
+
+DM Serif Display is distributed under the SIL Open Font License 1.1. Keep the
+copyright notice and [included licence](src/assets/fonts/dm-serif-display/OFL.txt)
+with the font files. The unmodified files come from the
+[official Google Fonts repository](https://github.com/google/fonts/tree/7efaaeb60f72588557a6605b48311611937304ba/ofl/dmserifdisplay).
+
 The website includes the project story, programmes, communities, sustainability
 plan, initiatives, team, sponsorships, contacts, and executive summary link.
 The website is published on GitHub Pages at

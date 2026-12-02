@@ -1,16 +1,34 @@
+/* DM Serif Display is bundled under the SIL Open Font License; see assets/fonts/. */
+@font-face {
+  font-family: 'DM Serif Display';
+  src: url('./assets/fonts/dm-serif-display/DMSerifDisplay-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Serif Display';
+  src: url('./assets/fonts/dm-serif-display/DMSerifDisplay-Italic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* Shared design tokens: change these to restyle the whole website. */
 :root {
-  --paper: #fcfaf4;
-  --ink: #203f50;
-  --muted: #536873;
+  --paper: #fff8bd;
+  --ink: #323b60;
+  --muted: var(--ink);
   --yellow: #ffc90c;
-  --yellow-soft: #fff2b4;
-  --blue: #e6eff4;
-  --blue-deep: #254b65;
-  --peach: #f4d9c6;
-  --line: #d5dcd9;
-  --font-body: 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
-  --font-editorial: Georgia, 'Times New Roman', serif;
+  --yellow-soft: #fff8bd;
+  --blue-bright: #1e90ff;
+  --blue: var(--blue-bright);
+  --blue-deep: #323b60;
+  --peach: #ffc90c;
+  --line: #323b6040;
+  --font-editorial: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: Helvetica, 'Helvetica Neue', Arial, sans-serif;
   font-family: var(--font-body);
   color: var(--ink);
   background: var(--paper);
@@ -18,9 +36,10 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-weight: 400;
-  line-height: 1.7;
-  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+  font-size: 18px;
 }
 
 * {
@@ -33,6 +52,7 @@ html {
 body {
   margin: 0;
   min-width: 320px;
+  overflow-wrap: break-word;
 }
 a {
   color: inherit;
@@ -58,7 +78,7 @@ button:disabled {
   cursor: default;
 }
 :focus-visible {
-  outline: 3px solid #166897;
+  outline: 3px solid var(--ink);
   outline-offset: 5px;
 }
 ::selection {
@@ -84,8 +104,9 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-weight: 600;
-  line-height: 1.18;
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  line-height: 1.12;
 }
 h1,
 h2,
@@ -93,16 +114,16 @@ h3 {
   text-wrap: balance;
 }
 h2 {
-  font-size: clamp(2.3rem, 4vw, 3.5rem);
-  letter-spacing: -0.055em;
+  font-size: clamp(2.6rem, 4.5vw, 4.25rem);
+  letter-spacing: -0.025em;
 }
 h2 em {
   font-family: var(--font-editorial);
   font-weight: 400;
 }
 h3 {
-  font-size: 1.4rem;
-  letter-spacing: -0.035em;
+  font-size: 1.65rem;
+  letter-spacing: -0.02em;
 }
 ul {
   padding-left: 1.2rem;
@@ -127,6 +148,12 @@ summary::-webkit-details-marker {
   white-space: nowrap;
   border: 0;
 }
+@media (max-width: 480px) {
+  :root {
+    font-size: 17px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
