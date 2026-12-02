@@ -21,7 +21,7 @@ export default function Header() {
         <Sun />
         <span>
           Project <strong>Sa’Bai</strong>
-          <small>A HEART FOR COMMUNITY</small>
+          <small>A love for children and a heart for community</small>
         </span>
       </a>
       <button

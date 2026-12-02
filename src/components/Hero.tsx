@@ -45,17 +45,19 @@ export default function Hero() {
             />
             <figcaption>A few smiles, with love ♡</figcaption>
           </figure>
-          <div className="anniversary-sticker">
-            <span>GROWING TOGETHER</span>
-            <strong>20</strong>
-            <span>YEARS OF SA’BAI</span>
+          <div className="hero-photo-footer">
+            <div className="anniversary-sticker">
+              <span>GROWING TOGETHER</span>
+              <strong>20</strong>
+              <span>YEARS OF SA’BAI</span>
+            </div>
+            <div className="location-note">
+              <span aria-hidden="true">⌁</span> Rooted in kindness.
+              <br />
+              Growing with Cambodia.
+            </div>
           </div>
           <Sun className="hero-sun" />
-          <div className="location-note">
-            <span aria-hidden="true">⌁</span> Rooted in kindness.
-            <br />
-            Growing with Cambodia.
-          </div>
         </div>
       </section>
       <section className="impact-band" aria-label="December 2025 impact">
