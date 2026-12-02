@@ -1,3 +1,4 @@
+import { publicAsset } from '../content/assets'
 import { useState } from 'react'
 import { committees, site, wings } from '../content/site'
 import { SectionHeading, Sun } from './Shared'
@@ -64,11 +65,15 @@ export default function Team() {
       </details>
       {site.video.src && (
         <figure className="team-video">
-          <video controls preload="metadata" poster={site.photos.community.src}>
-            <source src={site.video.src} type="video/mp4" />
+          <video
+            controls
+            preload="metadata"
+            poster={publicAsset(site.photos.community.src)}
+          >
+            <source src={publicAsset(site.video.src)} type="video/mp4" />
             <track
               kind="captions"
-              src="/videos/sabai-en.vtt"
+              src={publicAsset('/videos/sabai-en.vtt')}
               srcLang="en"
               label="English"
               default

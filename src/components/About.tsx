@@ -1,3 +1,4 @@
+import { publicAsset } from '../content/assets'
 import { communities, site, vision } from '../content/site'
 import { SectionHeading, Sun } from './Shared'
 
@@ -8,7 +9,7 @@ export default function About() {
         <div className="story-image">
           <figure className="photo-card">
             <img
-              src={site.photos.connection.src}
+              src={publicAsset(site.photos.connection.src)}
               alt={site.photos.connection.alt}
               width="1100"
               height="332"

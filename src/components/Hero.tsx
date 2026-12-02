@@ -1,3 +1,4 @@
+import { publicAsset } from '../content/assets'
 import { impact, site } from '../content/site'
 import { Arrow, Sun } from './Shared'
 
@@ -36,7 +37,7 @@ export default function Hero() {
           <figure className="photo-card hero-photo">
             <span className="tape" aria-hidden="true" />
             <img
-              src={site.photos.community.src}
+              src={publicAsset(site.photos.community.src)}
               alt={site.photos.community.alt}
               width="1100"
               height="464"

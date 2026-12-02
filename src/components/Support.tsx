@@ -1,3 +1,4 @@
+import { publicAsset } from '../content/assets'
 import { budget, contacts, site, sponsorshipTiers } from '../content/site'
 import { Arrow, SectionHeading, Sun } from './Shared'
 import { isDonationCurrent } from '../content/donation'
@@ -56,7 +57,7 @@ export default function Support() {
           {showQr && (
             <figure className="donation-qr">
               <img
-                src={site.donation.qrImage}
+                src={publicAsset(site.donation.qrImage)}
                 alt={`Donation QR code for ${site.donation.recipient}`}
                 width="240"
                 height="240"
@@ -178,7 +179,7 @@ export default function Support() {
         </p>
         <img
           className="supporter-logos"
-          src={site.supporters}
+          src={publicAsset(site.supporters)}
           alt="Sponsor logos acknowledged in the Project Sa’Bai project overview"
           width="1206"
           height="392"

@@ -16,12 +16,13 @@ donation QR, videos, and original brand artwork).
 
 The website includes the project story, programmes, communities, sustainability
 plan, initiatives, team, sponsorships, contacts, and executive summary link.
-Live website hosting has not been configured yet.
+The website is published on GitHub Pages at
+https://nus-project-sabai.github.io/public-website-med/.
 
 ## Start locally
 
-1. Ask an organization owner or repository admin for access to this private
-   repository and accept the GitHub invitation.
+1. Clone this public repository to work locally. To push branches, ask an
+   organization owner or repository admin for collaborator access.
 2. Install Git and Node.js 22.23.5, which includes npm.
 3. Clone the repository and enter the project folder:
 
@@ -107,5 +108,25 @@ npm run preview
 
 The production website is generated in `dist/`. Upload that folder to a static
 host, or connect this repository to a host using `npm run build` as the build
-command and `dist` as the output directory. Hosting has not been configured yet.
+command and `dist` as the output directory.
+
+### GitHub Pages publishing
+
+`.github/workflows/pages.yml` checks pull requests and deploys every push to
+`main` after tests, lint, and build pass. You can also run it manually from the
+Actions tab. In repository Settings → Pages, the publishing source must be
+**GitHub Actions**. Only `dist/` is uploaded as the website.
+
+`vite.config.ts` sets the base path to `/public-website-med/`. Local development
+and preview URLs use this prefix too. Components use `publicAsset()` from
+`src/content/assets.ts` for media paths configured in `site.ts`, including future
+videos and donation QR images. Keep those content paths as `/images/...` or
+`/videos/...`; external HTTPS media URLs are also supported. Vite handles the
+favicon and bundled CSS/JavaScript paths. If the repository is renamed or a
+custom domain is added, update the Vite base path accordingly.
+
+The repository and website are public. Never commit credentials or put secrets
+in `VITE_*` variables: those values become readable in the browser build.
+Environment files are ignored by Git; this site needs no environment variables.
+Keep private documents out of `public/`, because its files are published as-is.
 No backend, database, or API keys are needed.
