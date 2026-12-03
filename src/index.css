@@ -1,4 +1,11 @@
-/* DM Serif Display is bundled under the SIL Open Font License; see assets/fonts/. */
+/* ==========================================================================
+   FOUNDATION (issue #20)
+   Shared fonts, colour tokens, type scale, spacing and base element styles.
+   Section owners should use these tokens instead of hard-coded values.
+   ========================================================================== */
+
+/* DM Serif Display and Gochi Hand are bundled under the SIL Open Font
+   License; see src/assets/fonts/. No third-party font requests are made. */
 @font-face {
   font-family: 'DM Serif Display';
   src: url('./assets/fonts/dm-serif-display/DMSerifDisplay-Regular.ttf') format('truetype');
@@ -15,128 +22,200 @@
   font-display: swap;
 }
 
-/* Shared design tokens: change these to restyle the whole website. */
+@font-face {
+  font-family: 'Gochi Hand';
+  src: url('./assets/fonts/gochi-hand/GochiHand-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
-  --paper: #fff8bd;
-  --ink: #323b60;
-  --muted: var(--ink);
-  --yellow: #ffc90c;
-  --yellow-soft: #fff8bd;
-  --blue-bright: #1e90ff;
-  --blue: var(--blue-bright);
-  --blue-deep: #323b60;
-  --peach: #ffc90c;
-  --line: #323b6040;
-  --font-editorial: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  /* --- Brand palette (supplied) --- */
+  --navy: #323b60; /* body text, dark sections */
+  --blue: #1e90ff; /* bright accents, stats band, active states */
+  --cream: #fff8bd; /* light section background */
+  --gold: #ffc90c; /* buttons, highlights, team section */
+  --white: #fffef5; /* card surfaces */
+
+  /* --- Derived tones --- */
+  --navy-90: rgb(50 59 96 / 0.9);
+  --navy-line: rgb(50 59 96 / 0.25);
+  --white-line: rgb(255 254 245 / 0.35);
+  --shadow-soft: 0 18px 40px -20px rgb(50 59 96 / 0.45);
+  --shadow-card: 0 10px 0 -2px rgb(50 59 96 / 0.12);
+
+  /* Aliases kept for older class names. */
+  --ink: var(--navy);
+  --paper: var(--cream);
+  --yellow: var(--gold);
+
+  /* --- Typography --- */
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
   --font-body: Helvetica, 'Helvetica Neue', Arial, sans-serif;
+  --font-hand: 'Gochi Hand', 'Comic Sans MS', cursive;
+  --font-editorial: var(--font-display);
+
+  /* Type scale. 1rem = 18px desktop, 17px on small phones.
+     Nothing on the site should be smaller than --text-sm. */
+  --text-hero: clamp(2.6rem, 6.4vw, 5.25rem);
+  --text-h2: clamp(2.3rem, 4.6vw, 3.9rem);
+  --text-h3: clamp(1.35rem, 2vw, 1.65rem);
+  --text-hand: clamp(1.35rem, 2vw, 1.6rem);
+  --text-lg: 1.125rem;
+  --text-base: 1rem;
+  --text-sm: 0.875rem;
+
+  /* --- Spacing & layout --- */
+  --container: 1200px;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --section-space: clamp(4.5rem, 9vw, 7.5rem);
+  --header-height: 84px;
+
+  /* --- Shapes --- */
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* --- Motion --- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 220ms;
+
   font-family: var(--font-body);
-  color: var(--ink);
-  background: var(--paper);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+  background: var(--cream);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-weight: 600;
-  line-height: 1.55;
-  letter-spacing: -0.015em;
-  font-size: 18px;
+}
+
+/* Breakpoints (use these everywhere):
+   1100px tablet · 800px mobile navigation & stacking · 480px small phones */
+@media (max-width: 480px) {
+  :root {
+    font-size: 17px;
+    --header-height: 72px;
+  }
 }
 
 * {
   box-sizing: border-box;
 }
+
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 110px;
+  /* Land sections exactly under the fixed header; sections have their own
+     top padding, so no extra gap (which would show the previous section). */
+  scroll-padding-top: var(--header-height);
+  /* Playful sun cursor; falls back to the system cursor. */
+  cursor: url('./assets/sun-cursor.svg') 16 16, auto;
 }
+
 body {
   margin: 0;
   min-width: 320px;
+  overflow-x: hidden;
   overflow-wrap: break-word;
 }
+
+a,
+button,
+summary,
+[role='button'] {
+  cursor: url('./assets/sun-cursor.svg') 16 16, pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
 a {
   color: inherit;
   text-underline-offset: 4px;
 }
+
 button,
 input {
   font: inherit;
-}
-button,
-a,
-summary {
-  -webkit-tap-highlight-color: transparent;
-}
-button,
-summary {
-  cursor: pointer;
-}
-button {
   color: inherit;
 }
+
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
 button:disabled {
   cursor: default;
 }
+
+/* Keyboard focus: always visible, never removed. */
 :focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 5px;
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
+
 ::selection {
-  color: var(--ink);
-  background: var(--yellow);
+  color: var(--navy);
+  background: var(--gold);
 }
+
 img,
-video {
+video,
+svg {
   max-width: 100%;
   display: block;
 }
+
 img {
   height: auto;
 }
+
 figure {
   margin: 0;
 }
+
 p {
-  margin: 0 0 1.2em;
+  margin: 0 0 1em;
 }
+
 h1,
 h2,
 h3,
 h4 {
   margin: 0;
-  font-family: var(--font-editorial);
+  font-family: var(--font-display);
   font-weight: 400;
-  line-height: 1.12;
-}
-h1,
-h2,
-h3 {
+  line-height: 1.08;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
+
 h2 {
-  font-size: clamp(2.6rem, 4.5vw, 4.25rem);
-  letter-spacing: -0.025em;
+  font-size: var(--text-h2);
 }
-h2 em {
-  font-family: var(--font-editorial);
-  font-weight: 400;
-}
+
 h3 {
-  font-size: 1.65rem;
-  letter-spacing: -0.02em;
+  font-size: var(--text-h3);
 }
+
 ul {
   padding-left: 1.2rem;
 }
-button {
-  border: 0;
-}
+
 summary {
   list-style: none;
 }
+
 summary::-webkit-details-marker {
   display: none;
 }
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -147,11 +226,6 @@ summary::-webkit-details-marker {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
-}
-@media (max-width: 480px) {
-  :root {
-    font-size: 17px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

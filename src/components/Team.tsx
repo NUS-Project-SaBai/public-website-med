@@ -1,87 +1,125 @@
+import { useState, type CSSProperties } from 'react'
 import { publicAsset } from '../content/assets'
-import { useState } from 'react'
-import { committees, site, wings } from '../content/site'
-import { SectionHeading, Sun } from './Shared'
+import { committees, placeholderPhoto, site } from '../content/site'
+import { Chevron, Icon, SectionHeading, SunDoodle } from './Shared'
 
 export default function Team() {
   const [active, setActive] = useState(0)
+  const count = committees.length
+  const go = (step: number) => setActive((active + step + count) % count)
+
   return (
-    <section id="team" className="section-wrap section-space">
-      <SectionHeading
-        label="05 / THE PEOPLE BEHIND THE PURPOSE"
-        text="Two countries. Many disciplines. One shared belief that everyone deserves access to care."
-      >
-        Different wings.
-        <br />
-        <em>The same heart.</em>
-      </SectionHeading>
-      <div className="team-layout">
-        <div className="team-illustration" aria-hidden="true">
-          <div className="team-orbit orbit-one" />
-          <div className="team-orbit orbit-two" />
-          <Sun />
-          <span className="team-note note-singapore">Singapore</span>
-          <span className="team-note note-cambodia">Cambodia</span>
-          <p>better, together.</p>
-        </div>
-        <div className="team-info">
-          <div
-            className="team-choices"
-            role="group"
-            aria-label="Explore our team"
-          >
-            {wings.map((wing, i) => (
-              <button
-                key={wing.title}
-                type="button"
-                onClick={() => setActive(i)}
-                aria-pressed={active === i}
-                aria-controls="team-detail"
-              >
-                {wing.title}
-              </button>
-            ))}
-          </div>
-          <div id="team-detail" aria-live="polite">
-            <p className="eyebrow">{wings[active].eyebrow}</p>
-            <h3>{wings[active].title}</h3>
-            <p>{wings[active].description}</p>
-            <p>{wings[active].detail}</p>
-          </div>
-        </div>
-      </div>
-      <details className="committee-details">
-        <summary>
-          Meet the committees & Computing Wing <span aria-hidden="true">+</span>
-        </summary>
-        <div className="committee-grid">
-          {committees.map((item) => (
-            <article key={item.name}>
-              <h3>{item.name}</h3>
-              <p>{item.text}</p>
-            </article>
+    <section id="team" className="team-section section-space" aria-labelledby="team-title">
+      <div className="container">
+        <SunDoodle className="team-sun" />
+        <SectionHeading
+          id="team-title"
+          label="meet the team"
+          text="Medical and computing students from NUS, working with Cambodian volunteers and doctors."
+        >
+          Different wings.
+          <br />
+          The same heart.
+        </SectionHeading>
+
+        <div className="pills" role="group" aria-label="Choose a committee">
+          {committees.map((item, i) => (
+            <button
+              key={item.name}
+              type="button"
+              className="pill pill-navy"
+              aria-pressed={active === i}
+              aria-controls="team-carousel"
+              onClick={() => setActive(i)}
+            >
+              {item.name}
+            </button>
           ))}
         </div>
-      </details>
-      {site.video.src && (
-        <figure className="team-video">
-          <video
-            controls
-            preload="metadata"
-            poster={publicAsset(site.photos.community.src)}
+
+        <div id="team-carousel" className="carousel" aria-live="polite">
+          <ul
+            className="carousel-track"
+            style={{ '--index': active } as CSSProperties}
           >
-            <source src={publicAsset(site.video.src)} type="video/mp4" />
-            <track
-              kind="captions"
-              src={publicAsset('/videos/sabai-en.vtt')}
-              srcLang="en"
-              label="English"
-              default
-            />
-          </video>
-          <figcaption>{site.video.caption}</figcaption>
-        </figure>
-      )}
+            {committees.map((item, i) => (
+              <li
+                key={item.name}
+                className="team-card"
+                aria-hidden={i !== active}
+                onClick={() => setActive(i)}
+              >
+                <img
+                  src={publicAsset(placeholderPhoto.src)}
+                  alt=""
+                  width="1100"
+                  height="464"
+                  loading="lazy"
+                />
+                <div className="team-card-caption">
+                  <div>
+                    <h3>{item.name}</h3>
+                    <p>{item.text}</p>
+                  </div>
+                  <Icon name="heart" />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="carousel-controls">
+          <div className="dots dots-navy" role="group" aria-label="Choose a committee">
+            {committees.map((item, i) => (
+              <button
+                key={item.name}
+                type="button"
+                aria-label={`Show ${item.name}`}
+                aria-pressed={i === active}
+                onClick={() => setActive(i)}
+              />
+            ))}
+          </div>
+          <div className="arrows">
+            <button
+              type="button"
+              className="round-button round-outline"
+              aria-label="Previous committee"
+              onClick={() => go(-1)}
+            >
+              <Chevron direction="left" />
+            </button>
+            <button
+              type="button"
+              className="round-button round-navy"
+              aria-label="Next committee"
+              onClick={() => go(1)}
+            >
+              <Chevron direction="right" />
+            </button>
+          </div>
+        </div>
+
+        {site.video.src && (
+          <figure id="team-video" className="team-video">
+            <video
+              controls
+              preload="metadata"
+              poster={publicAsset(placeholderPhoto.src)}
+            >
+              <source src={publicAsset(site.video.src)} type="video/mp4" />
+              <track
+                kind="captions"
+                src={publicAsset('/videos/sabai-en.vtt')}
+                srcLang="en"
+                label="English"
+                default
+              />
+            </video>
+            <figcaption>{site.video.caption}</figcaption>
+          </figure>
+        )}
+      </div>
     </section>
   )
 }

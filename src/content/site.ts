@@ -27,6 +27,66 @@ export const site = {
   supporters: '/images/supporters.png',
 }
 
+// Individual sponsor logos (cut from supporters.png) for the scrolling strip
+// in the footer. Add, remove or reorder entries here.
+export const sponsors = [
+  { name: 'Pilot', logo: '/images/sponsors/pilot.png' },
+  { name: 'Searle', logo: '/images/sponsors/searle.png' },
+  { name: 'Guardian', logo: '/images/sponsors/guardian.png' },
+  { name: 'LD', logo: '/images/sponsors/ld.png' },
+  { name: 'Willkids International School', logo: '/images/sponsors/willkids.png' },
+  { name: 'Nanyka Soksabbay Pharma (SCNC)', logo: '/images/sponsors/scnc.png' },
+  { name: 'Getz Pharma', logo: '/images/sponsors/getz.png' },
+  { name: 'Yarrow Medical', logo: '/images/sponsors/yarrow.png' },
+  { name: 'U Care Pharmacy', logo: '/images/sponsors/ucare.png' },
+  { name: 'Phillip Bank', logo: '/images/sponsors/phillipbank.png' },
+  { name: 'Yeo’s', logo: '/images/sponsors/yeos.png' },
+]
+
+// Every photo slot on the home page uses this image until the owner picks
+// approved Google Drive pictures. Replace per slot when real photos arrive.
+export const placeholderPhoto = site.photos.community
+
+// Hero background slides. Captions are clearly labelled placeholders.
+export const heroSlides = [
+  { photo: placeholderPhoto, caption: 'Photo placeholder 1 · replace with a Drive photo' },
+  { photo: placeholderPhoto, caption: 'Photo placeholder 2 · replace with a Drive photo' },
+  { photo: placeholderPhoto, caption: 'Photo placeholder 3 · replace with a Drive photo' },
+  { photo: placeholderPhoto, caption: 'Photo placeholder 4 · replace with a Drive photo' },
+]
+
+// "Get involved" cards. `href` is filled in by the component (email links).
+export const waysToHelp = [
+  {
+    icon: 'gift',
+    title: 'Give a gift',
+    text: 'Monetary gifts fund transport, referrals and clinic supplies.',
+    link: 'Donate',
+    subject: 'Donating to Project Sa’Bai',
+  },
+  {
+    icon: 'supplies',
+    title: 'Send supplies',
+    text: 'Medication, medical equipment and health education materials.',
+    link: 'See what we need',
+    subject: 'Donating supplies to Project Sa’Bai',
+  },
+  {
+    icon: 'globe',
+    title: 'Sponsor a trip',
+    text: 'Back a recce or main trip as a community, impact or journey partner.',
+    link: 'View sponsor tiers',
+    subject: 'Sponsoring a Project Sa’Bai trip',
+  },
+  {
+    icon: 'mail',
+    title: 'Talk to us',
+    text: 'Questions or partnership ideas? Our project directors reply personally.',
+    link: 'Email the team',
+    subject: 'Hello Project Sa’Bai',
+  },
+] as const
+
 export const impact = [
   { value: '6', label: 'clinics held' },
   { value: '1,081', label: 'patients served' },
@@ -174,31 +234,37 @@ export const communities = {
 export const phases = [
   {
     name: 'Pre-implementation',
+    short: 'Understand',
     aim: 'Understand the community.',
     text: 'Build relationships with local stakeholders, identify healthcare needs through screenings, and listen through ground chit-chats.',
   },
   {
     name: 'Experimentation',
+    short: 'Experiment',
     aim: 'Start small. Learn together.',
     text: 'Pilot screening, monitoring, and education initiatives with local partners. Gather feedback, refine the approach, and discuss health education in schools.',
   },
   {
     name: 'Scaling',
+    short: 'Scale',
     aim: 'Grow what works.',
     text: 'Expand successful screening, monitoring, and education initiatives across the community, assess their effectiveness, and build NGO partnerships.',
   },
   {
     name: 'Monitoring',
+    short: 'Monitor',
     aim: 'Keep learning and improving.',
     text: 'Review initiatives continuously and develop models that can be adapted to other villages.',
   },
   {
     name: 'Monitoring & handing over',
+    short: 'Begin handover',
     aim: 'Put local leaders in the lead.',
     text: 'Equip Cambodian healthcare students and partners to independently plan and run initiatives.',
   },
   {
     name: 'Complete handover',
+    short: 'Full handover',
     aim: 'A future led by the community.',
     text: 'Local partners run the initiatives independently. The Cambodian Wing supports occasional check-ins and monitors progress using key performance indicators.',
   },
