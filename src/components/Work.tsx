@@ -1,61 +1,78 @@
 import { useState } from 'react'
-import { programmes } from '../content/site'
-import { Arrow, SectionHeading } from './Shared'
+import { publicAsset, washStyle } from '../content/assets'
+import { placeholderPhoto, programmes } from '../content/site'
+import { SectionHeading } from './Shared'
 
 export default function Work() {
   const [active, setActive] = useState(0)
   const programme = programmes[active]
   return (
-    <section id="work" className="work-section section-space">
-      <div className="section-wrap">
-        <div className="heading-row">
-          <SectionHeading label="02 / WHAT WE DO">
-            Care today.
-            <br />
-            <em>Change that stays.</em>
-          </SectionHeading>
-          <p>
-            Healthcare is a journey. We combine care, education, and connection
-            so that a clinic visit can become the start of something lasting.
-          </p>
-        </div>
-        <div
-          className="programme-choices"
-          role="group"
-          aria-label="Explore our programmes"
+    <section
+      id="work"
+      className="work-section photo-wash wash-navy section-space"
+      style={washStyle(placeholderPhoto.src)}
+      aria-labelledby="work-title"
+    >
+      <div className="container">
+        <SectionHeading
+          id="work-title"
+          label="what we do"
+          text="We combine care, education and connection so that one clinic visit becomes the start of something lasting."
         >
+          Care today.
+          <br />
+          Change that stays.
+        </SectionHeading>
+
+        <div className="pills" role="group" aria-label="Choose a programme">
           {programmes.map((item, i) => (
             <button
-              type="button"
-              className={
-                active === i ? 'programme-choice active' : 'programme-choice'
-              }
               key={item.title}
+              type="button"
+              className="pill"
               aria-pressed={active === i}
               aria-controls="programme-detail"
               onClick={() => setActive(i)}
             >
-              <span className="programme-number">{item.number}</span>
-              <span className="programme-title">{item.title}</span>
-              <span className="programme-short">{item.short}</span>
-              <Arrow diagonal />
+              {item.title}
             </button>
           ))}
         </div>
-        <div
-          id="programme-detail"
-          className="programme-detail"
-          aria-live="polite"
-        >
+
+        <div className="programme-cards">
+          {programmes.map((item, i) => (
+            <button
+              key={item.title}
+              type="button"
+              className="programme-card"
+              aria-pressed={active === i}
+              aria-controls="programme-detail"
+              onClick={() => setActive(i)}
+            >
+              <img
+                src={publicAsset(placeholderPhoto.src)}
+                alt=""
+                width="1100"
+                height="464"
+                loading="lazy"
+              />
+              <span className="programme-card-body">
+                <span className="programme-card-title">{item.title}</span>
+                <span className="programme-card-text">{item.short}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <div id="programme-detail" className="programme-panel" aria-live="polite">
           <div>
-            <span className="eyebrow">A CLOSER LOOK / {programme.number}</span>
             <h3>{programme.title}</h3>
             <p>{programme.description}</p>
           </div>
           {programme.groups.map((group) => (
             <div key={group.title}>
-              <h4>{group.title}</h4>
-              <ul className="check-list">
+              <h3>{group.title}</h3>
+              <ul className="dot-list">
                 {group.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
