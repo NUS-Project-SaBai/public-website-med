@@ -1,65 +1,49 @@
 import { useState } from 'react'
-import { phases } from '../content/site'
-import { SectionHeading } from './Shared'
+import { phases, placeholderPhoto } from '../content/site'
+import { HandLabel } from './Shared'
+import { washStyle } from '../content/assets'
 
 export default function Journey() {
   const [active, setActive] = useState(0)
+  const phase = phases[active]
   return (
     <section
       id="journey"
-      className="section-wrap section-space journey-section"
+      className="journey-section photo-wash wash-cream section-space"
+      style={washStyle(placeholderPhoto.src)}
+      aria-labelledby="journey-title"
     >
-      <div className="heading-row">
-        <SectionHeading label="03 / A FUTURE BEYOND US">
-          The goal is to
-          <br />
-          <em>hand over the pen.</em>
-        </SectionHeading>
-        <p>
-          Our Five Phase Plan puts sustainability first: supporting each village
-          from initial conversations towards a community-led healthcare system.
+      <div className="container">
+        <HandLabel className="hand-blue">a future beyond us</HandLabel>
+        <h2 id="journey-title">The goal is to hand over the pen.</h2>
+        <p className="journey-intro">
+          Our Five Phase Plan takes each village from first conversations to
+          healthcare run by the community itself.
         </p>
-      </div>
-      <div
-        className="phase-track"
-        role="group"
-        aria-label="Explore the Five Phase Plan, including preparatory Phase 0"
-      >
-        {phases.map((phase, i) => (
-          <button
-            key={phase.name}
-            type="button"
-            onClick={() => setActive(i)}
-            aria-pressed={active === i}
-            aria-controls="phase-description"
-            className={active === i ? 'phase-stop active' : 'phase-stop'}
-          >
-            <span>{i}</span>
-            <small>PHASE {i}</small>
-            <strong>{phase.name}</strong>
-          </button>
-        ))}
-      </div>
-      <div
-        id="phase-description"
-        className="phase-description"
-        aria-live="polite"
-      >
-        <span className="phase-big" aria-hidden="true">
-          0{active}
-        </span>
-        <div>
-          <p className="eyebrow">
-            {active === 0
-              ? 'THE FOUNDATION / PREPARATORY PHASE 0'
-              : `THE FIVE PHASE PLAN / PHASE ${active}`}
+
+        <ol className="timeline" aria-label="The Five Phase Plan, with preparatory Phase 0">
+          {phases.map((item, i) => (
+            <li key={item.name}>
+              <button
+                type="button"
+                aria-pressed={active === i}
+                aria-controls="phase-detail"
+                onClick={() => setActive(i)}
+              >
+                <span className="timeline-dot">{i}</span>
+                <span className="timeline-label">{item.short}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+
+        <div id="phase-detail" className="phase-card" aria-live="polite">
+          <p className="phase-kicker">
+            Phase {active} · {phase.name}
           </p>
-          <h3>{phases[active].aim}</h3>
-          <p>{phases[active].text}</p>
+          <h3>{phase.aim}</h3>
+          <p>{phase.text}</p>
         </div>
-        <span className="phase-flower" aria-hidden="true">
-          ✳
-        </span>
       </div>
     </section>
   )

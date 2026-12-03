@@ -1,81 +1,114 @@
+import { useState } from 'react'
 import { publicAsset } from '../content/assets'
-import { impact, site } from '../content/site'
-import { Arrow, Sun } from './Shared'
+import { heroSlides, impact, site } from '../content/site'
+import { Chevron, Sun } from './Shared'
 
 export default function Hero() {
+  const [slide, setSlide] = useState(0)
+  const count = heroSlides.length
+  const go = (step: number) => setSlide((slide + step + count) % count)
+
   return (
     <>
-      <section className="hero section-wrap" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <p className="eyebrow">
-            <span className="status-dot" /> SINGAPORE × CAMBODIA · SINCE 2006
-          </p>
-          <h1 id="hero-title">
-            A love for children.
-            <br />A heart for <span>community.</span>
-          </h1>
-          <p className="hero-description">
-            More than a medical mission. A shared journey towards healthier,
-            happier communities in Cambodia.
-          </p>
-          <div className="hero-actions">
-            <a className="button" href="#work">
-              Discover our work <Arrow />
-            </a>
-            <a className="text-link" href="#about">
-              The Sa’Bai story <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <p className="hero-footnote">
-            Student-led. Community-centred. Here for the long run.
-          </p>
-        </div>
-        <div className="hero-art">
-          <div className="hero-scribble" aria-hidden="true">
-            a little care goes a long way <span>↘</span>
-          </div>
-          <figure className="photo-card hero-photo">
-            <span className="tape" aria-hidden="true" />
+      <section id="home" className="hero" aria-labelledby="hero-title">
+        <div className="hero-slides" aria-hidden="true">
+          {heroSlides.map((item, i) => (
             <img
-              src={publicAsset(site.photos.community.src)}
-              alt={site.photos.community.alt}
+              key={i}
+              className={i === slide ? 'is-active' : undefined}
+              src={publicAsset(item.photo.src)}
+              alt=""
               width="1100"
               height="464"
-              fetchPriority="high"
+              fetchPriority={i === 0 ? 'high' : 'low'}
             />
-            <figcaption>A few smiles, with love ♡</figcaption>
-          </figure>
-          <div className="hero-photo-footer">
-            <div className="anniversary-sticker">
-              <span>GROWING TOGETHER</span>
-              <strong>20</strong>
-              <span>YEARS OF SA’BAI</span>
-            </div>
-            <div className="location-note">
-              <span aria-hidden="true">⌁</span> Rooted in kindness.
-              <br />
-              Growing with Cambodia.
-            </div>
+          ))}
+        </div>
+
+        <div className="hero-content">
+          <h1 id="hero-title">
+            <span className="hero-line">A love for children.</span>
+            <span className="hero-line hero-hand">a heart for community</span>
+          </h1>
+          <p className="hero-text">
+            Students and volunteer doctors from Singapore and Cambodia, bringing
+            care to villages and schools since 2006.
+          </p>
+          <div className="hero-actions">
+            <a className="button button-gold" href="#work">
+              See what we do
+            </a>
+            {site.video.src ? (
+              <a className="button button-ghost" href="#team-video">
+                Watch our story
+              </a>
+            ) : (
+              <a className="button button-ghost" href="#about">
+                Read our story
+              </a>
+            )}
           </div>
-          <Sun className="hero-sun" />
+          <div className="hero-sun-note" aria-hidden="true">
+            <span>
+              sun cursor
+              <br />
+              glows on click!
+            </span>
+            <Sun />
+          </div>
+        </div>
+
+        <div className="hero-controls">
+          <div className="dots" role="group" aria-label="Choose hero photo">
+            {heroSlides.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                aria-label={`Show photo ${i + 1} of ${count}`}
+                aria-pressed={i === slide}
+                onClick={() => setSlide(i)}
+              />
+            ))}
+          </div>
+          <p className="hero-caption" aria-live="polite">
+            {heroSlides[slide].caption}
+          </p>
+          <div className="arrows">
+            <button
+              type="button"
+              className="round-button"
+              aria-label="Previous photo"
+              onClick={() => go(-1)}
+            >
+              <Chevron direction="left" />
+            </button>
+            <button
+              type="button"
+              className="round-button"
+              aria-label="Next photo"
+              onClick={() => go(1)}
+            >
+              <Chevron direction="right" />
+            </button>
+          </div>
         </div>
       </section>
-      <section className="impact-band" aria-label="December 2025 impact">
-        <div className="section-wrap impact-inner">
-          <div className="impact-label">
-            <span className="eyebrow">
-              LITTLE ACTIONS.
-              <br />
-              MEANINGFUL IMPACT.
-            </span>
-            <small>December 2025 clinics</small>
-          </div>
-          {impact.map((stat) => (
-            <div className="impact-stat" key={stat.label}>
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
-            </div>
-          ))}
+
+      <section className="stats-band" aria-label="December 2025 clinics">
+        <div className="container stats-inner">
+          <p className="stats-title">
+            December 2025
+            <br />
+            clinics
+          </p>
+          <dl className="stats-list">
+            {impact.map((stat) => (
+              <div className="stat" key={stat.label}>
+                <dt>{stat.label}</dt>
+                <dd>{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
     </>
