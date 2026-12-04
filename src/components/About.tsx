@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { publicAsset, washStyle } from '../content/assets'
-import { communities, placeholderPhoto, vision } from '../content/site'
+import { communities, placeholderPhoto, site, vision } from '../content/site'
 import { HandLabel, Icon, SunDoodle } from './Shared'
 
 const visionIcons = ['sprout', 'rings', 'star'] as const
@@ -32,8 +32,8 @@ export default function About() {
             <figure className="polaroid polaroid-main">
               <span className="tape" />
               <img
-                src={publicAsset(placeholderPhoto.src)}
-                alt=""
+                src={publicAsset(site.photos.connectionFirst.src)}
+                alt={site.photos.connectionFirst.alt}
                 width="1100"
                 height="464"
                 loading="lazy"
@@ -43,8 +43,8 @@ export default function About() {
             <figure className="polaroid polaroid-small">
               <span className="tape tape-gold" />
               <img
-                src={publicAsset(placeholderPhoto.src)}
-                alt=""
+                src={publicAsset(site.photos.smiles.src)}
+                alt={site.photos.smiles.alt}
                 width="1100"
                 height="464"
                 loading="lazy"

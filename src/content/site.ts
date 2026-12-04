@@ -23,6 +23,14 @@ export const site = {
       src: '/images/volunteer-and-child.jpg',
       alt: 'A smiling Project Sa’Bai volunteer and a child outside a school',
     },
+    smiles: {
+      src: '/images/our-story/a-few-smiles-with-love.png',
+      alt: 'A few smiles with love',
+    },
+    connectionFirst: {
+      src: '/images/our-story/connection-comes-first.jpg',
+      alt: 'Connection comes first',
+    },
   },
   supporters: '/images/supporters.png',
 }
@@ -49,10 +57,34 @@ export const placeholderPhoto = site.photos.community
 
 // Hero background slides. Captions are clearly labelled placeholders.
 export const heroSlides = [
-  { photo: placeholderPhoto, caption: 'Photo placeholder 1 · replace with a Drive photo' },
-  { photo: placeholderPhoto, caption: 'Photo placeholder 2 · replace with a Drive photo' },
-  { photo: placeholderPhoto, caption: 'Photo placeholder 3 · replace with a Drive photo' },
-  { photo: placeholderPhoto, caption: 'Photo placeholder 4 · replace with a Drive photo' },
+  {
+    photo: {
+      src: '/images/hero/photoplaceholder-1.jpg',
+      alt: 'A Project Sa’Bai volunteer with schoolchildren in Cambodia',
+    },
+    caption: 'A Project Sa’Bai volunteer with schoolchildren in Cambodia',
+  },
+  {
+    photo: {
+      src: '/images/hero/photoplaceholder-2.jpg',
+      alt: 'Project Sa’Bai community outreach in Cambodia',
+    },
+    caption: 'Project Sa’Bai community outreach in Cambodia',
+  },
+  {
+    photo: {
+      src: '/images/hero/photoplaceholder-3.jpg',
+      alt: 'Project Sa’Bai photo placeholder 3',
+    },
+    caption: 'Building brighter futures through community care',
+  },
+  {
+    photo: {
+      src: '/images/hero/photoplaceholder-4.jpg',
+      alt: 'Project Sa’Bai volunteers working together in Cambodia',
+    },
+    caption: 'Working together for healthier communities in Cambodia',
+  },
 ]
 
 // "Get involved" cards. `href` is filled in by the component (email links).
