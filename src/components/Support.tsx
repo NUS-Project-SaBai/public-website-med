@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { publicAsset } from '../content/assets'
+import { publicAsset, washStyle } from '../content/assets'
 import { isDonationCurrent } from '../content/donation'
 import { budget, site, sponsorshipTiers, waysToHelp } from '../content/site'
 import { Icon } from './Shared'
@@ -45,7 +45,12 @@ export default function Support() {
   }
 
   return (
-    <section id="support" className="support-section section-space" aria-labelledby="support-title">
+    <section
+      id="support"
+      className="support-section photo-wash section-space"
+      style={washStyle('/images/support/support-background.jpg')}
+      aria-labelledby="support-title"
+    >
       <div className="container">
         <h2 id="support-title" className="big-hand">
           get involved.

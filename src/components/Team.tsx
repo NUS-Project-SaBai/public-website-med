@@ -50,7 +50,7 @@ export default function Team() {
                 onClick={() => setActive(i)}
               >
                 <img
-                  src={publicAsset(placeholderPhoto.src)}
+                  src={publicAsset(item.src)}
                   alt=""
                   width="1100"
                   height="464"
