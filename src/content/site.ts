@@ -112,6 +112,7 @@ export const vision = [
 export const programmes = [
   {
     title: 'Clinics',
+    src: '/images/work/clinics.jpg',
     number: '01',
     short: 'Care that meets you where you are.',
     description:
@@ -139,6 +140,7 @@ export const programmes = [
   },
   {
     title: 'Education',
+    src: '/images/work/education.jpg',
     number: '02',
     short: 'Small lessons. Lifelong healthy habits.',
     description:
@@ -164,6 +166,7 @@ export const programmes = [
   },
   {
     title: 'Follow-ups',
+    src: '/images/work/follow-ups.jpg',
     number: '03',
     short: 'Care continues after we leave.',
     description:
@@ -189,6 +192,7 @@ export const programmes = [
   },
   {
     title: 'Ground chit-chats',
+    src: '/images/work/ground-chit-chats.jpg',
     number: '04',
     short: 'Listen first. Build together.',
     description:

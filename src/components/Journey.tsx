@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { phases, placeholderPhoto } from '../content/site'
+import { phases } from '../content/site'
 import { HandLabel } from './Shared'
 import { washStyle } from '../content/assets'
 
@@ -10,7 +10,7 @@ export default function Journey() {
     <section
       id="journey"
       className="journey-section photo-wash wash-cream section-space"
-      style={washStyle(placeholderPhoto.src)}
+      style={washStyle('/images/journey/journey-background.jpg')}
       aria-labelledby="journey-title"
     >
       <div className="container">
