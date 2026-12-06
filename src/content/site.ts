@@ -383,22 +383,27 @@ export const wings = [
 export const committees = [
   {
     name: 'Pioneering',
+    src: '/images/team/pioneering.jpg',
     text: 'Designs and pilots new initiatives, strengthens continuity of care, and builds partnerships for local ownership.',
   },
   {
     name: 'Public Relations',
+    src: '/images/team/public-relations.jpg',
     text: 'Shares our story through media and outreach, engages the public, and manages sponsorships for clinics and welfare initiatives.',
   },
   {
     name: 'Pharmacy & Logistics',
+    src: '/images/team/pharmacy-logistics.jpg',
     text: 'Organises medication, medical supplies, and clinic workflows, and coordinates the logistics that keep care moving.',
   },
   {
     name: 'Health Education',
+    src: '/images/team/health-education.jpg',
     text: 'Delivers lessons and disease-specific education, and distributes materials that help students and villagers put learning into practice.',
   },
   {
     name: 'NUS Computing',
+    src: '/images/team/nus-computing.jpg',
     text: 'Builds the digital interface behind our paperless clinics, supporting efficient healthcare delivery through interdisciplinary collaboration.',
   },
 ]
