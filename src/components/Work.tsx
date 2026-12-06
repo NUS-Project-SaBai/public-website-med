@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { publicAsset, washStyle } from '../content/assets'
-import { placeholderPhoto, programmes } from '../content/site'
+import { programmes } from '../content/site'
 import { SectionHeading } from './Shared'
 
 export default function Work() {
@@ -10,7 +10,7 @@ export default function Work() {
     <section
       id="work"
       className="work-section photo-wash wash-navy section-space"
-      style={washStyle(placeholderPhoto.src)}
+      style={washStyle('/images/work/work-background.jpg')}
       aria-labelledby="work-title"
     >
       <div className="container">
@@ -50,7 +50,7 @@ export default function Work() {
               onClick={() => setActive(i)}
             >
               <img
-                src={publicAsset(placeholderPhoto.src)}
+                src={publicAsset(item.src)}
                 alt=""
                 width="1100"
                 height="464"
