@@ -57,13 +57,20 @@ export default function Footer() {
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="footer-heading">Socials</h2>
+            <ul className="footer-list">
               <li>
-                <a href={site.instagram} target="_blank" rel="noreferrer">
+                <a className="social-link" href={site.instagram} target="_blank" rel="noreferrer">
+                  <img className='socials-icon' src={publicAsset('/icons/instagram.svg')} alt="Instagram" />
                   Instagram<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
               <li>
-                <a href={site.facebook} target="_blank" rel="noreferrer">
+                <a className="social-link" href={site.facebook} target="_blank" rel="noreferrer">
+                  <img className='socials-icon' src={publicAsset('/icons/facebook.svg')} alt="Facebook" />
                   Facebook<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>

@@ -1411,7 +1411,7 @@
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
   gap: 2.5rem;
   margin-bottom: 3rem;
 }
@@ -1445,6 +1445,18 @@
 
 .footer-list a:hover {
   text-decoration: underline;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.socials-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
 }
 
 .thanks-card {
